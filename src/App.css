@@ -1,38 +1,65 @@
-.App {
-  text-align: center;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Manual Selection Tool Cursors */
+.cursor-crosshair {
+  cursor: crosshair;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.cursor-polygon {
+  cursor: crosshair;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.cursor-freehand {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23a57b4f" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>') 12 12, auto;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.cursor-rectangle {
+  cursor: nw-resize;
 }
 
-.App-link {
-  color: #61dafb;
+.cursor-circle {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23a57b4f" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>') 12 12, auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Selection Canvas Styles */
+.selection-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.selection-canvas.drawing {
+  cursor: crosshair !important;
+}
+
+/* Smooth animations for selection tools */
+.selection-point {
+  transition: all 0.2s ease;
+}
+
+.selection-point:hover {
+  transform: scale(1.2);
+}
+
+/* Custom scrollbar for selection list */
+.selection-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.selection-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 2px;
+}
+
+.selection-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+.selection-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
